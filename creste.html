@@ -1,0 +1,100 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Art Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    figure {
+      display: inline-block;
+      margin: 20px;
+      position: relative;
+    }
+
+    img {
+      width: 400px;
+      height: auto;
+      border: 5px solid #333;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hover effect */
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background: #333;
+      color: white;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Mini Art Gallery</h1>
+
+  <figure id="gallery">
+    <img id="painting" src="painting1.jpg" alt="Painting" height="400px">
+    <figcaption id="caption">Painting 1: Sunset Landscape</figcaption>
+  </figure>
+
+  <div class="controls">
+    <button onclick="prevPainting()">Previous</button>
+    <button onclick="nextPainting()">Next</button>
+  </div>
+
+  <script>
+    const paintings = [
+      { src: "painting1.jpg", caption: "Painting 1: Sunset Landscape" },
+      { src: "painting2.jpg", caption: "Painting 2: Abstract Colors" },
+      { src: "painting3.jpg", caption: "Painting 3: Ocean Waves" }
+    ];
+
+    let currentIndex = 0;
+
+    function showPainting(index) {
+      const painting = paintings[index];
+      document.getElementById("painting").src = painting.src;
+      document.getElementById("caption").textContent = painting.caption;
+    }
+
+    function nextPainting() {
+      currentIndex = (currentIndex + 1) % paintings.length;
+      showPainting(currentIndex);
+    }
+
+    function prevPainting() {
+      currentIndex = (currentIndex - 1 + paintings.length) % paintings.length;
+      showPainting(currentIndex);
+    }
+  </script>
+</body>
+</html>
